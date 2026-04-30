@@ -332,6 +332,7 @@ function toggleEye(){
   b.textContent=i.type==='password'?'👁':'🙈';
 }
 function saveKey(){
+  unlockTTS();
   const v=document.getElementById('key-inp').value.trim();
   const e=document.getElementById('api-err');
   if(!v){e.textContent='APIキーを入力してください';e.style.display='block';return;}
@@ -422,11 +423,23 @@ function parseJSON(raw){
   }
   out=out.replace(/,(\s*[}\]])/g,'$1');
   try{return JSON.parse(out);}
-  catch(e){throw new Error('JSON解析失敗: '+e.message);}
+  catch(e1){
+    // Fallback: try removing all non-ASCII chars outside strings and reparse
+    try{
+      const ascii = out.replace(/[^ -]/g, function(ch){
+        // Encode non-ASCII as unicode escape inside strings
+        return '\u' + ('0000'+ch.charCodeAt(0).toString(16)).slice(-4);
+      });
+      return JSON.parse(ascii);
+    }catch(e2){
+      throw new Error('JSON解析失敗: '+e1.message);
+    }
+  }
 }
 
 // ── Load lesson ──
 async function loadLesson(){
+  unlockTTS();
   const btn=document.getElementById('gen-btn'),errEl=document.getElementById('err-box');
   errEl.style.display='none'; btn.disabled=true;
   lessonData=null; lessonHist=[];
@@ -437,18 +450,18 @@ async function loadLesson(){
     btn.innerHTML='<span class="spin"></span>Phrases...';
     const pRaw=await groqCall([
       {role:'system',content:SYS},
-      {role:'user',content:LVL+' Topic: "'+topic+'". Output JSON with exactly 20 items: {"phrases":[{"en":"phrase in English","ja":"日本語訳","example":"Short example sentence","tag":"opener"}]} Use one of: opener, filler, closer, reaction, question. Output the JSON only.'}
-    ],3000);
+      {role:'user',content:LVL+' Topic: "'+topic+'". Output JSON with exactly 20 items: {"phrases":[{"en":"the English phrase","ja":"Japanese translation of the phrase","example":"Short natural example sentence using it","tag":"opener"}]} For the ja field write the Japanese translation. For tag use one of: opener, filler, closer, reaction, question. Output ONLY the JSON object, nothing else.'}
+    ],4000);
     btn.innerHTML='<span class="spin"></span>Vocab...';
     const vRaw=await groqCall([
       {role:'system',content:SYS},
-      {role:'user',content:LVL+' Topic: "'+topic+'". Output JSON with exactly 15 items: {"vocab":[{"word":"English word or phrase","meaning":"日本語の意味","use":"Short example sentence"}]} Output the JSON only.'}
-    ],2500);
+      {role:'user',content:LVL+' Topic: "'+topic+'". Output JSON with exactly 15 items: {"vocab":[{"word":"the English word or phrase","meaning":"Japanese meaning of the word","use":"Short natural example sentence"}]} For the meaning field write the Japanese meaning. Output ONLY the JSON object, nothing else.'}
+    ],3000);
     btn.innerHTML='<span class="spin"></span>Grammar...';
     const gRaw=await groqCall([
       {role:'system',content:SYS},
-      {role:'user',content:LVL+' Topic: "'+topic+'". Output this JSON: {"grammar":[{"rule":"Rule name","bad":"Wrong English a Japanese learner would say","good":"Correct natural English","note":"Explanation in English"}],"exercise":{"title":"Title","instructions":"Instructions for a 3-minute speaking exercise","prompts":["p1","p2","p3","p4","p5"]},"opener":"Warm casual opening sentence from Coach Alex"} grammar must have exactly 5 items. Output the JSON only.'}
-    ],2500);
+      {role:'user',content:LVL+' Topic: "'+topic+'". Output this JSON: {"grammar":[{"rule":"Short rule name in English","bad":"Wrong or unnatural English sentence a Japanese speaker would say","good":"The correct natural English version","note":"Brief explanation why in plain English"}],"exercise":{"title":"Exercise title","instructions":"Instructions in English for a 3-minute spoken exercise","prompts":["speaking prompt 1","speaking prompt 2","speaking prompt 3","speaking prompt 4","speaking prompt 5"]},"opener":"A warm friendly opening sentence from Coach Alex to start the lesson chat"} grammar must have exactly 5 items, prompts must have exactly 5 items. Output ONLY the JSON object, nothing else.'}
+    ],3000);
     const p=parseJSON(pRaw),v=parseJSON(vRaw),g=parseJSON(gRaw);
     lessonData={phrases:p.phrases||[],vocab:v.vocab||[],grammar:g.grammar||[],exercise:g.exercise||{},opener:g.opener||"Hey! Ready to practice some English today?"};
     renderLesson();
@@ -529,23 +542,59 @@ function rstExTimer(){
 }
 
 // ── TTS — iOS対応 ──
+// iOS Safari blocks synth.speak() called after async operations.
+// Solution: "unlock" TTS synchronously on every user button tap,
+// then call speakQueued() after the async fetch completes.
+let ttsUnlocked = false;
+
+function unlockTTS(){
+  // Call this synchronously inside every button onclick handler
+  if(!synth || ttsUnlocked) return;
+  try{
+    const u = new SpeechSynthesisUtterance('');
+    synth.speak(u);
+    ttsUnlocked = true;
+  }catch(e){}
+}
+
+function getVoice(){
+  // Always fetch fresh — iOS fires onvoiceschanged late
+  const vl = synth.getVoices();
+  if(vl.length) voices = vl;
+  return voices.find(x=>x.lang.startsWith('en')&&/Samantha|Karen|Daniel|Google|Alex/i.test(x.name))
+      || voices.find(x=>x.lang==='en-US')
+      || voices.find(x=>x.lang.startsWith('en'))
+      || null;
+}
+
 function speak(text, onDone, badgeId){
   if(!synth){if(onDone)onDone();return;}
   synth.cancel();
-  const clean=text.replace(/Jordan's note:[\s\S]*/i,'').replace(/Coach tip:[\s\S]*/i,'').trim();
+  const clean=text.replace(/Jordan[''s]+\s*note:[\s\S]*/i,'').replace(/Coach tip:[\s\S]*/i,'').trim();
   if(!clean){if(onDone)onDone();return;}
-  const u=new SpeechSynthesisUtterance(clean);
-  u.lang='en-US'; u.rate=0.93; u.pitch=1.0;
-  if(!voices.length) voices=synth.getVoices();
-  const v=voices.find(x=>x.lang.startsWith('en')&&/Samantha|Karen|Daniel|Google|Alex/i.test(x.name))
-          ||voices.find(x=>x.lang==='en-US')
-          ||voices.find(x=>x.lang.startsWith('en'));
-  if(v) u.voice=v;
-  if(badgeId){const el=document.getElementById(badgeId);if(el)el.classList.add('on');}
-  u.onend=()=>{if(badgeId){const el=document.getElementById(badgeId);if(el)el.classList.remove('on');}if(onDone)onDone();};
-  u.onerror=()=>{if(badgeId){const el=document.getElementById(badgeId);if(el)el.classList.remove('on');}if(onDone)onDone();};
-  // iOS workaround: must call speak synchronously in user-gesture context
-  synth.speak(u);
+
+  function doSpeak(){
+    const u=new SpeechSynthesisUtterance(clean);
+    u.lang='en-US'; u.rate=0.93; u.pitch=1.0;
+    const v=getVoice(); if(v) u.voice=v;
+    if(badgeId){const el=document.getElementById(badgeId);if(el)el.classList.add('on');}
+    u.onend=()=>{
+      if(badgeId){const el=document.getElementById(badgeId);if(el)el.classList.remove('on');}
+      if(onDone)onDone();
+    };
+    u.onerror=()=>{
+      if(badgeId){const el=document.getElementById(badgeId);if(el)el.classList.remove('on');}
+      if(onDone)onDone();
+    };
+    synth.speak(u);
+  }
+
+  if(synth.speaking || synth.pending){
+    synth.cancel();
+    setTimeout(doSpeak, 100);
+  } else {
+    doSpeak();
+  }
 }
 function stopSpeak(){
   if(synth) synth.cancel();
@@ -571,6 +620,7 @@ function rszTA(el){if(!el)return;el.style.height='auto';el.style.height=Math.min
 
 // ── Lesson chat ──
 async function sendLC(){
+  unlockTTS();
   if(lcBusy||!lessonData)return;
   const inp=document.getElementById('lc-in'); const txt=inp.value.trim(); if(!txt)return;
   lcBusy=true; document.getElementById('lc-send').disabled=true; stopSpeak();
@@ -599,6 +649,7 @@ function pSys(topics){
     +' Rules: 1) Natural clear English, avoid rare slang. 2) End every reply with ONE follow-up question. 3) SHORT: 2-3 sentences + question. 4) Add "Jordan\'s note:" with ONE brief English tip if something was unnatural. If fine write "Jordan\'s note: That sounded great!" 5) Rotate topics naturally.';
 }
 function startPartner(){
+  unlockTTS();
   const topics=[...selTopics].join(', ')||'today, work, hobbies';
   document.getElementById('p-setup').style.display='none';
   document.getElementById('p-chat').style.display='block';
@@ -656,6 +707,7 @@ function updStats(){
   document.getElementById('pp').textContent=pTips;
 }
 async function sendPartner(){
+  unlockTTS();
   if(pBusy)return;
   const inp=document.getElementById('p-in'); const txt=inp.value.trim(); if(!txt)return;
   pBusy=true; document.getElementById('p-send').disabled=true; stopSpeak();
