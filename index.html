@@ -16,12 +16,9 @@
   --accent:#4f8ef7;--green:#34d399;--red:#f87171;--yellow:#fbbf24;
   --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
   --font:'Sora',sans-serif;--mono:'Space Mono',monospace;--r:10px;--r2:14px;
-  --safe-bottom:env(safe-area-inset-bottom,0px);
 }
 html{height:100%;background:var(--bg);-webkit-text-size-adjust:100%}
 body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;overflow:hidden;position:fixed;width:100%}
-
-/* ── API screen ── */
 #api-screen{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);display:flex;align-items:flex-start;justify-content:center;padding:env(safe-area-inset-top,20px) 16px 40px}
 .api-card{width:100%;max-width:480px;background:var(--bg2);border:1px solid var(--border2);border-radius:20px;padding:28px 20px;margin-top:20px}
 .logo{font-family:var(--mono);font-size:12px;color:var(--green);letter-spacing:2px;margin-bottom:20px}
@@ -35,7 +32,7 @@ body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);
 .stxt a{color:var(--accent);text-decoration:none}
 .lbl{font-size:11px;color:var(--text2);letter-spacing:.5px;margin-bottom:6px;text-transform:uppercase}
 .key-wrap{position:relative;margin-bottom:6px}
-.key-inp{width:100%;padding:14px 48px 14px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);font-family:var(--font);font-size:16px;outline:none;-webkit-appearance:none;transition:border-color .2s}
+.key-inp{width:100%;padding:14px 48px 14px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);font-family:var(--font);font-size:16px;outline:none;-webkit-appearance:none}
 .key-inp:focus{border-color:var(--accent)}
 .eye{position:absolute;right:0;top:0;bottom:0;width:48px;background:none;border:none;color:var(--text2);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center}
 .hint{font-size:12px;color:var(--text3);margin-bottom:18px;line-height:1.5}
@@ -43,11 +40,7 @@ body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);
 .launch-btn{width:100%;padding:16px;background:var(--accent);border:none;border-radius:var(--r);color:#fff;font-family:var(--font);font-size:16px;font-weight:600;cursor:pointer;-webkit-appearance:none}
 .api-err{font-size:12px;color:var(--red);margin-top:8px;display:none}
 .api-note{margin-top:16px;padding:12px 14px;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.15);border-radius:var(--r);font-size:12px;color:var(--text2);line-height:1.6}
-
-/* ── App shell ── */
 #app{display:none;position:fixed;inset:0;flex-direction:column}
-
-/* header */
 .hdr{flex-shrink:0;padding:env(safe-area-inset-top,0px) 12px 0;background:var(--bg2);border-bottom:1px solid var(--border);z-index:10}
 .hdr-inner{height:48px;display:flex;align-items:center;gap:8px}
 .hdr-logo{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:1.5px;white-space:nowrap}
@@ -56,13 +49,8 @@ body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);
 .tab{padding:6px 10px;border:none;background:transparent;color:var(--text2);font-family:var(--font);font-size:11px;font-weight:500;border-radius:6px;white-space:nowrap;flex-shrink:0;min-height:36px;cursor:pointer}
 .tab.on{background:rgba(79,142,247,.15);color:var(--accent)}
 .chg-btn{padding:5px 9px;background:transparent;border:1px solid var(--border2);border-radius:6px;color:var(--text2);font-size:11px;flex-shrink:0;min-height:36px;cursor:pointer}
-
-/* scrollable body */
-.body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 14px}
-.body-pad{padding-bottom:calc(24px + var(--safe-bottom))}
+.body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 14px calc(24px + env(safe-area-inset-bottom,0px))}
 .screen{display:none}.screen.on{display:block}
-
-/* ── Home ── */
 h2{font-size:17px;font-weight:600;margin-bottom:.9rem}
 .tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:1rem}
 .tcard{padding:14px 12px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--r2);cursor:pointer;min-height:72px}
@@ -73,8 +61,6 @@ h2{font-size:17px;font-weight:600;margin-bottom:.9rem}
 .err-box{padding:12px 14px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);border-radius:var(--r);font-size:13px;color:var(--red);margin-top:10px;display:none}
 .spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-/* ── Lesson content ── */
 .plist{display:flex;flex-direction:column;gap:7px}
 .prow{padding:12px 13px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);cursor:pointer;min-height:44px}
 .pen{font-size:14px;font-weight:500}.pja{font-size:13px;color:var(--text2);margin-top:3px}
@@ -99,8 +85,6 @@ h2{font-size:17px;font-weight:600;margin-bottom:.9rem}
 .bp{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
 .pitem{padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.6}
 .pnum{color:var(--text3);margin-right:7px}
-
-/* ── Chat shared ── */
 .cwrap{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-bottom:.8rem}
 .chdr{padding:11px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
 .odot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0}
@@ -123,15 +107,13 @@ h2{font-size:17px;font-weight:600;margin-bottom:.9rem}
 .irow textarea{flex:1;padding:11px 13px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);font-size:16px;color:var(--text);resize:none;outline:none;min-height:44px;max-height:100px;font-family:var(--font);-webkit-appearance:none}
 .irow textarea:focus{border-color:var(--accent)}
 .irow textarea::placeholder{color:var(--text3)}
-.sbtn{width:44px;height:44px;background:var(--accent);border:none;border-radius:var(--r);font-size:18px;color:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;-webkit-appearance:none}
+.sbtn{width:44px;height:44px;background:var(--accent);border:none;border-radius:var(--r);font-size:18px;color:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;-webkit-appearance:none;cursor:pointer}
 .sbtn:disabled{opacity:.35}
 .sbar{font-size:12px;color:var(--text3);text-align:center;padding:5px 8px;min-height:24px;line-height:1.4}
 .vbadge{display:none;align-items:center;gap:4px;font-size:11px;padding:2px 7px;border-radius:10px;background:rgba(52,211,153,.12);color:var(--green)}
 .vbadge.on{display:flex}
 .vdot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-
-/* ── Partner setup ── */
 .pprofile{padding:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2);margin-bottom:.9rem;display:flex;gap:12px;align-items:flex-start}
 .ava{width:52px;height:52px;border-radius:50%;background:rgba(79,142,247,.15);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
 .pname{font-size:15px;font-weight:600;margin-bottom:3px}
@@ -139,30 +121,23 @@ h2{font-size:17px;font-weight:600;margin-bottom:.9rem}
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .pill{font-size:13px;padding:7px 12px;border-radius:10px;background:var(--bg3);color:var(--text2);border:1px solid var(--border);cursor:pointer;min-height:36px;display:inline-flex;align-items:center}
 .pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-
-/* iOS keyboard hint box */
 .ios-hint{padding:14px;background:rgba(79,142,247,.07);border:1px solid rgba(79,142,247,.2);border-radius:var(--r);margin-bottom:.9rem}
 .ios-hint .iht{font-size:14px;font-weight:500;margin-bottom:6px}
 .ios-hint .ihd{font-size:13px;color:var(--text2);line-height:1.6}
 .ios-hint .ihd span{background:var(--bg3);padding:1px 6px;border-radius:4px;font-family:var(--mono);font-size:12px;color:var(--accent)}
-
 .start-btn{width:100%;padding:16px;background:var(--accent);border:none;border-radius:var(--r);font-family:var(--font);font-size:16px;font-weight:600;cursor:pointer;color:#fff;min-height:54px;-webkit-appearance:none}
-
 .srow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:.9rem}
 .sbox{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:10px;text-align:center}
 .snum2{font-size:20px;font-weight:600;font-family:var(--mono)}
 .slbl{font-size:11px;color:var(--text2);margin-top:2px}
 .prog{height:3px;background:var(--border);border-radius:2px;margin-bottom:1.1rem;overflow:hidden}
 .progf{height:100%;background:var(--accent);border-radius:2px;transition:width .4s}
-
-/* speak status */
-.speak-hint{font-size:13px;color:var(--text2);text-align:center;padding:10px 14px;background:rgba(79,142,247,.06);border-radius:var(--r);margin:0 0 4px;line-height:1.5}
+.speak-hint{font-size:13px;color:var(--text2);text-align:center;padding:10px 14px;background:rgba(79,142,247,.06);border-radius:var(--r);margin:0 0 8px;line-height:1.5}
 .speak-hint strong{color:var(--accent)}
 </style>
 </head>
 <body>
 
-<!-- API KEY SCREEN -->
 <div id="api-screen">
   <div class="api-card">
     <div class="logo">✦ SPEAKFLOW</div>
@@ -186,7 +161,6 @@ h2{font-size:17px;font-weight:600;margin-bottom:.9rem}
   </div>
 </div>
 
-<!-- MAIN APP -->
 <div id="app">
   <div class="hdr">
     <div class="hdr-inner">
@@ -203,9 +177,7 @@ h2{font-size:17px;font-weight:600;margin-bottom:.9rem}
       <button class="chg-btn" onclick="changeKey()">Key</button>
     </div>
   </div>
-
   <div class="body">
-    <div class="body-pad">
 
     <div id="home" class="screen">
       <h2>レッスントピックを選んでください</h2>
@@ -220,9 +192,7 @@ h2{font-size:17px;font-weight:600;margin-bottom:.9rem}
     <div id="exercise" class="screen"><div id="exercise-c"><p style="font-size:13px;color:var(--text2)">まずHomeでトピックを生成してください。</p></div></div>
 
     <div id="lchat" class="screen">
-      <div class="speak-hint">
-        💡 <strong>音声入力：</strong>テキスト欄をタップ → キーボードの 🎤 ボタンで話す → 自動テキスト変換
-      </div>
+      <div class="speak-hint">💡 <strong>音声入力：</strong>テキスト欄をタップ → キーボードの 🎤 で話す → 自動変換</div>
       <div class="cwrap">
         <div class="chdr">
           <div class="odot"></div>
@@ -295,9 +265,8 @@ h2{font-size:17px;font-weight:600;margin-bottom:.9rem}
       </div>
     </div>
 
-    </div><!-- body-pad -->
-  </div><!-- body -->
-</div><!-- app -->
+  </div>
+</div>
 
 <script>
 const GROQ  = 'https://api.groq.com/openai/v1/chat/completions';
@@ -310,433 +279,500 @@ const TOPICS = [
   {id:'social',    n:'Social plans',  d:'Making & declining plans'},
 ];
 
-let apiKey='', curTopic=null, lessonData=null, lessonHist=[], partnerHist=[];
-let lcBusy=false, pBusy=false;
-let selTopics=new Set(['today','work','hobbies']);
-let exSec=180, exRun=false, exInt=null;
-let pSec=600, pInt=null, pRun=false;
-let pTurns=0, pWords=0, pTips=0;
-const synth=window.speechSynthesis;
-let voices=[];
-if(synth){const lv=()=>{voices=synth.getVoices();};lv();synth.onvoiceschanged=lv;}
+// ── State ──
+let apiKey = '';
+let curTopic = null, lessonData = null, lessonHist = [], partnerHist = [];
+let lcBusy = false, pBusy = false;
+let selTopics = new Set(['today','work','hobbies']);
+let exSec = 180, exRun = false, exInt = null;
+let pSec = 600, pInt = null, pRun = false;
+let pTurns = 0, pWords = 0, pTips = 0;
 
-// ── Boot ──
-(function(){
-  const k=localStorage.getItem('sf_groq');
-  if(k){apiKey=k;launch();}
-})();
-
-function toggleEye(){
-  const i=document.getElementById('key-inp'),b=document.getElementById('eye-btn');
-  i.type=i.type==='password'?'text':'password';
-  b.textContent=i.type==='password'?'👁':'🙈';
-}
-function saveKey(){
-  unlockTTS();
-  const v=document.getElementById('key-inp').value.trim();
-  const e=document.getElementById('api-err');
-  if(!v){e.textContent='APIキーを入力してください';e.style.display='block';return;}
-  e.style.display='none';
-  apiKey=v; localStorage.setItem('sf_groq',v); launch();
-}
-function changeKey(){
-  apiKey=''; localStorage.removeItem('sf_groq');
-  document.getElementById('key-inp').value='';
-  document.getElementById('app').style.display='none';
-  document.getElementById('api-screen').style.display='flex';
-}
-function launch(){
-  document.getElementById('api-screen').style.display='none';
-  document.getElementById('app').style.display='flex';
-  buildTopics();
-  goNavById('partner');
-}
-function buildTopics(){
-  const g=document.getElementById('tgrid');
-  if(g.children.length) return;
-  TOPICS.forEach(t=>{
-    const d=document.createElement('div');
-    d.className='tcard';
-    d.innerHTML='<div class="tn">'+t.n+'</div><div class="td">'+t.d+'</div>';
-    d.onclick=()=>{
-      document.querySelectorAll('.tcard').forEach(c=>c.classList.remove('sel'));
-      d.classList.add('sel'); curTopic=t;
-      document.getElementById('gen-btn').disabled=false;
-    };
-    g.appendChild(d);
-  });
-  document.querySelectorAll('.pill').forEach(p=>{
-    p.onclick=()=>{
-      const t=p.dataset.t;
-      if(selTopics.has(t)){selTopics.delete(t);p.classList.remove('on');}
-      else{selTopics.add(t);p.classList.add('on');}
-    };
-  });
-}
-function goNav(id,btn){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
-  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
-  document.getElementById(id).classList.add('on');
-  if(btn) btn.classList.add('on');
-}
-function goNavById(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
-  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
-  document.getElementById(id).classList.add('on');
-  document.querySelectorAll('.tab').forEach(b=>{
-    if((b.getAttribute('onclick')||'').includes("'"+id+"'")) b.classList.add('on');
-  });
-}
-
-// ── API ──
-async function groqCall(messages, maxTokens){
-  const r=await fetch(GROQ,{
-    method:'POST',
-    headers:{'Content-Type':'application/json','Authorization':'Bearer '+apiKey},
-    body:JSON.stringify({model:MODEL,max_tokens:maxTokens,messages})
-  });
-  if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d?.error?.message||'HTTP '+r.status);}
-  const d=await r.json();
-  if(d.error) throw new Error(d.error.message);
-  return d.choices?.[0]?.message?.content||'';
-}
-
-// ── JSON parse ──
-function parseJSON(raw){
-  let s=raw.replace(/```json/gi,'').replace(/```/g,'').trim();
-  const f=s.indexOf('{'),l=s.lastIndexOf('}');
-  if(f<0||l<0) throw new Error('JSONが見つかりませんでした');
-  s=s.slice(f,l+1);
-  s=s.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g,'');
-  let out='',inStr=false,esc=false;
-  for(let i=0;i<s.length;i++){
-    const c=s[i];
-    if(esc){out+=c;esc=false;continue;}
-    if(c==='\\'&&inStr){out+=c;esc=true;continue;}
-    if(c==='"'){inStr=!inStr;out+=c;continue;}
-    if(inStr){
-      if(c==='\n'){out+='\\n';continue;}
-      if(c==='\r'){out+='\\r';continue;}
-      if(c==='\t'){out+='\\t';continue;}
-    }
-    out+=c;
-  }
-  out=out.replace(/,(\s*[}\]])/g,'$1');
-  try{return JSON.parse(out);}
-  catch(e1){
-    // Fallback: try removing all non-ASCII chars outside strings and reparse
-    try{
-      const ascii = out.replace(/[^ -]/g, function(ch){
-        // Encode non-ASCII as unicode escape inside strings
-        return '\u' + ('0000'+ch.charCodeAt(0).toString(16)).slice(-4);
-      });
-      return JSON.parse(ascii);
-    }catch(e2){
-      throw new Error('JSON解析失敗: '+e1.message);
-    }
-  }
-}
-
-// ── Load lesson ──
-async function loadLesson(){
-  unlockTTS();
-  const btn=document.getElementById('gen-btn'),errEl=document.getElementById('err-box');
-  errEl.style.display='none'; btn.disabled=true;
-  lessonData=null; lessonHist=[];
-  const SYS='You are an English teacher. Output ONLY a raw JSON object. No explanation, no markdown, no text before or after the JSON.';
-  const LVL='The learner is TOEIC 700 level (B1-B2). Use clear natural English. Avoid rare idioms.';
-  const topic=curTopic.n;
-  try{
-    btn.innerHTML='<span class="spin"></span>Phrases...';
-    const pRaw=await groqCall([
-      {role:'system',content:SYS},
-      {role:'user',content:LVL+' Topic: "'+topic+'". Output JSON with exactly 20 items: {"phrases":[{"en":"the English phrase","ja":"Japanese translation of the phrase","example":"Short natural example sentence using it","tag":"opener"}]} For the ja field write the Japanese translation. For tag use one of: opener, filler, closer, reaction, question. Output ONLY the JSON object, nothing else.'}
-    ],4000);
-    btn.innerHTML='<span class="spin"></span>Vocab...';
-    const vRaw=await groqCall([
-      {role:'system',content:SYS},
-      {role:'user',content:LVL+' Topic: "'+topic+'". Output JSON with exactly 15 items: {"vocab":[{"word":"the English word or phrase","meaning":"Japanese meaning of the word","use":"Short natural example sentence"}]} For the meaning field write the Japanese meaning. Output ONLY the JSON object, nothing else.'}
-    ],3000);
-    btn.innerHTML='<span class="spin"></span>Grammar...';
-    const gRaw=await groqCall([
-      {role:'system',content:SYS},
-      {role:'user',content:LVL+' Topic: "'+topic+'". Output this JSON: {"grammar":[{"rule":"Short rule name in English","bad":"Wrong or unnatural English sentence a Japanese speaker would say","good":"The correct natural English version","note":"Brief explanation why in plain English"}],"exercise":{"title":"Exercise title","instructions":"Instructions in English for a 3-minute spoken exercise","prompts":["speaking prompt 1","speaking prompt 2","speaking prompt 3","speaking prompt 4","speaking prompt 5"]},"opener":"A warm friendly opening sentence from Coach Alex to start the lesson chat"} grammar must have exactly 5 items, prompts must have exactly 5 items. Output ONLY the JSON object, nothing else.'}
-    ],3000);
-    const p=parseJSON(pRaw),v=parseJSON(vRaw),g=parseJSON(gRaw);
-    lessonData={phrases:p.phrases||[],vocab:v.vocab||[],grammar:g.grammar||[],exercise:g.exercise||{},opener:g.opener||"Hey! Ready to practice some English today?"};
-    renderLesson();
-    btn.innerHTML='Lesson ready ✓';
-  }catch(e){
-    btn.disabled=false; btn.textContent='Generate full lesson ↗';
-    errEl.textContent='Error: '+e.message; errEl.style.display='block';
-    console.error(e);
-  }
-}
-
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-
-function renderLesson(){
-  let ph='<h2 style="margin-bottom:.5rem">20 must-know phrases</h2><p style="font-size:12px;color:var(--text2);margin-bottom:.8rem">タップして例文を表示</p><div class="plist">';
-  (lessonData.phrases||[]).forEach(p=>{
-    ph+='<div class="prow" onclick="this.classList.toggle(\'open\')">'
-      +'<div class="pen">'+esc(p.en)+'</div>'
-      +'<div class="pja">'+esc(p.ja)+'</div>'
-      +'<div class="pex">"'+esc(p.example)+'"</div>'
-      +'<span class="ptag">'+esc(p.tag)+'</span>'
-      +'</div>';
-  });
-  document.getElementById('phrases-c').innerHTML=ph+'</div>';
-  let vc='<h2 style="margin-bottom:.75rem">15 key words</h2><div class="vgrid">';
-  (lessonData.vocab||[]).forEach(v=>{
-    vc+='<div class="vcard"><div class="vword">'+esc(v.word)+'</div><div class="vmean">'+esc(v.meaning)+'</div><div class="vuse">'+esc(v.use)+'</div></div>';
-  });
-  document.getElementById('vocab-c').innerHTML=vc+'</div>';
-  let gr='<h2 style="margin-bottom:.75rem">5 grammar rules</h2><div class="glist">';
-  (lessonData.grammar||[]).forEach(g=>{
-    gr+='<div class="gcard"><div class="grule">'+esc(g.rule)+'</div>'
-      +'<div class="gbad">✗ '+esc(g.bad)+'</div>'
-      +'<div class="ggood">✓ '+esc(g.good)+'</div>'
-      +'<div class="gnote">'+esc(g.note)+'</div></div>';
-  });
-  document.getElementById('grammar-c').innerHTML=gr+'</div>';
-  const ex=lessonData.exercise||{}; exSec=180;
-  const prm=(ex.prompts||[]).map((p,i)=>'<div class="pitem"><span class="pnum">'+(i+1)+'.</span>'+esc(p)+'</div>').join('');
-  document.getElementById('exercise-c').innerHTML=
-    '<h2 style="margin-bottom:.5rem">'+esc(ex.title||'Exercise')+'</h2>'
-    +'<p style="font-size:13px;color:var(--text2);margin-bottom:1rem;line-height:1.6">'+esc(ex.instructions||'')+'</p>'
-    +'<div class="exbox"><div class="trow"><div class="etnum" id="etnum">3:00</div><div style="flex:1"><div class="tbar"><div class="tfill" id="etfill" style="width:100%"></div></div><div class="tsub" id="etlbl">Ready</div></div></div>'
-    +'<div class="brow"><button class="bp" id="etbtn" onclick="togExTimer()">Start</button><button onclick="rstExTimer()">Reset</button></div></div>'
-    +'<div class="exbox">'+prm+'</div>';
-  const lm=document.getElementById('lc-msgs');
-  lm.innerHTML=''; lessonHist=[];
-  addBub('lc-msgs','ai',lessonData.opener);
-  lessonHist.push({role:'assistant',content:lessonData.opener});
-  document.getElementById('lc-send').disabled=false;
-  setSBar('lc-bar','キーボードの 🎤 で音声入力できます');
-  // iOS: unlock TTS on user gesture — speak opener
-  speak(lessonData.opener,null,'lc-badge');
-}
-
-function togExTimer(){
-  const btn=document.getElementById('etbtn');
-  if(!exRun){
-    exRun=true; btn.textContent='Pause'; document.getElementById('etlbl').textContent='Speaking...';
-    exInt=setInterval(()=>{
-      exSec--;
-      const m=Math.floor(exSec/60),s=exSec%60;
-      const n=document.getElementById('etnum'); if(n) n.textContent=m+':'+(s<10?'0':'')+s;
-      const f=document.getElementById('etfill'); if(f) f.style.width=Math.round(exSec/180*100)+'%';
-      if(exSec<=0){clearInterval(exInt);exInt=null;exRun=false;btn.textContent='Done!';btn.disabled=true;document.getElementById('etlbl').textContent='Great job!';}
-    },1000);
-  }else{
-    exRun=false; clearInterval(exInt); exInt=null;
-    btn.textContent='Resume'; document.getElementById('etlbl').textContent='Paused';
-  }
-}
-function rstExTimer(){
-  clearInterval(exInt);exInt=null;exRun=false;exSec=180;
-  const n=document.getElementById('etnum'); if(n) n.textContent='3:00';
-  const f=document.getElementById('etfill'); if(f) f.style.width='100%';
-  const b=document.getElementById('etbtn'); if(b){b.textContent='Start';b.disabled=false;}
-  const l=document.getElementById('etlbl'); if(l) l.textContent='Ready';
-}
-
-// ── TTS — iOS対応 ──
-// iOS Safari blocks synth.speak() called after async operations.
-// Solution: "unlock" TTS synchronously on every user button tap,
-// then call speakQueued() after the async fetch completes.
+// ── TTS ──
+const synth = window.speechSynthesis;
+let voices = [];
 let ttsUnlocked = false;
 
-function unlockTTS(){
-  // Call this synchronously inside every button onclick handler
-  if(!synth || ttsUnlocked) return;
-  try{
-    const u = new SpeechSynthesisUtterance('');
+// Load voices eagerly and on change
+if (synth) {
+  voices = synth.getVoices();
+  synth.onvoiceschanged = function() { voices = synth.getVoices(); };
+}
+
+// unlockTTS must be defined BEFORE any button can call it.
+// iOS Safari requires a synchronous user-gesture call to synth.speak()
+// before any async speak() will work.
+function unlockTTS() {
+  if (!synth || ttsUnlocked) return;
+  try {
+    var u = new SpeechSynthesisUtterance(' ');
+    u.volume = 0;
     synth.speak(u);
     ttsUnlocked = true;
-  }catch(e){}
+  } catch(e) {}
 }
 
-function getVoice(){
-  // Always fetch fresh — iOS fires onvoiceschanged late
-  const vl = synth.getVoices();
-  if(vl.length) voices = vl;
-  return voices.find(x=>x.lang.startsWith('en')&&/Samantha|Karen|Daniel|Google|Alex/i.test(x.name))
-      || voices.find(x=>x.lang==='en-US')
-      || voices.find(x=>x.lang.startsWith('en'))
-      || null;
+function getVoice() {
+  if (!voices.length) voices = synth.getVoices();
+  return voices.find(function(x) {
+    return x.lang.startsWith('en') && /Samantha|Karen|Daniel|Google|Alex/i.test(x.name);
+  }) || voices.find(function(x) { return x.lang === 'en-US'; })
+    || voices.find(function(x) { return x.lang.startsWith('en'); })
+    || null;
 }
 
-function speak(text, onDone, badgeId){
-  if(!synth){if(onDone)onDone();return;}
-  synth.cancel();
-  const clean=text.replace(/Jordan[''s]+\s*note:[\s\S]*/i,'').replace(/Coach tip:[\s\S]*/i,'').trim();
-  if(!clean){if(onDone)onDone();return;}
+function speak(text, onDone, badgeId) {
+  if (!synth) { if (onDone) onDone(); return; }
+  // Normalize smart apostrophes, strip note/tip suffixes
+  var norm  = text.replace(/[\u2018\u2019\u02bc\u2032]/g, "'");
+  var clean = norm.replace(/Jordan's note:[\s\S]*/i, '')
+                  .replace(/Coach tip:[\s\S]*/i, '')
+                  .trim();
+  if (!clean) { if (onDone) onDone(); return; }
 
-  function doSpeak(){
-    const u=new SpeechSynthesisUtterance(clean);
-    u.lang='en-US'; u.rate=0.93; u.pitch=1.0;
-    const v=getVoice(); if(v) u.voice=v;
-    if(badgeId){const el=document.getElementById(badgeId);if(el)el.classList.add('on');}
-    u.onend=()=>{
-      if(badgeId){const el=document.getElementById(badgeId);if(el)el.classList.remove('on');}
-      if(onDone)onDone();
+  function doSpeak() {
+    var u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'en-US'; u.rate = 0.93; u.pitch = 1.0;
+    var v = getVoice(); if (v) u.voice = v;
+    if (badgeId) { var el = document.getElementById(badgeId); if (el) el.classList.add('on'); }
+    u.onend = function() {
+      if (badgeId) { var el = document.getElementById(badgeId); if (el) el.classList.remove('on'); }
+      if (onDone) onDone();
     };
-    u.onerror=()=>{
-      if(badgeId){const el=document.getElementById(badgeId);if(el)el.classList.remove('on');}
-      if(onDone)onDone();
+    u.onerror = function() {
+      if (badgeId) { var el = document.getElementById(badgeId); if (el) el.classList.remove('on'); }
+      if (onDone) onDone();
     };
     synth.speak(u);
   }
 
-  if(synth.speaking || synth.pending){
+  // Single cancel path — prevents double-cancel bug on iOS
+  if (synth.speaking || synth.pending) {
     synth.cancel();
-    setTimeout(doSpeak, 100);
+    setTimeout(doSpeak, 120);
   } else {
     doSpeak();
   }
 }
-function stopSpeak(){
-  if(synth) synth.cancel();
-  document.querySelectorAll('.vbadge').forEach(b=>b.classList.remove('on'));
+
+function stopSpeak() {
+  if (synth) synth.cancel();
+  document.querySelectorAll('.vbadge').forEach(function(b) { b.classList.remove('on'); });
+}
+
+// ── Boot ──
+(function() {
+  var k = localStorage.getItem('sf_groq');
+  if (k) { apiKey = k; launch(); }
+})();
+
+// ── API key screen ──
+function toggleEye() {
+  var i = document.getElementById('key-inp'), b = document.getElementById('eye-btn');
+  i.type = i.type === 'password' ? 'text' : 'password';
+  b.textContent = i.type === 'password' ? '👁' : '🙈';
+}
+function saveKey() {
+  unlockTTS();
+  var v = document.getElementById('key-inp').value.trim();
+  var e = document.getElementById('api-err');
+  if (!v) { e.textContent = 'APIキーを入力してください'; e.style.display = 'block'; return; }
+  e.style.display = 'none';
+  apiKey = v; localStorage.setItem('sf_groq', v); launch();
+}
+function changeKey() {
+  apiKey = ''; localStorage.removeItem('sf_groq');
+  document.getElementById('key-inp').value = '';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('api-screen').style.display = 'flex';
+}
+function launch() {
+  document.getElementById('api-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  buildTopics();
+  goNavById('partner');
+}
+function buildTopics() {
+  var g = document.getElementById('tgrid');
+  if (g.children.length) return;
+  TOPICS.forEach(function(t) {
+    var d = document.createElement('div');
+    d.className = 'tcard';
+    d.innerHTML = '<div class="tn">' + t.n + '</div><div class="td">' + t.d + '</div>';
+    d.onclick = function() {
+      document.querySelectorAll('.tcard').forEach(function(c) { c.classList.remove('sel'); });
+      d.classList.add('sel'); curTopic = t;
+      document.getElementById('gen-btn').disabled = false;
+    };
+    g.appendChild(d);
+  });
+  document.querySelectorAll('.pill').forEach(function(p) {
+    p.onclick = function() {
+      var t = p.dataset.t;
+      if (selTopics.has(t)) { selTopics.delete(t); p.classList.remove('on'); }
+      else { selTopics.add(t); p.classList.add('on'); }
+    };
+  });
+}
+function goNav(id, btn) {
+  document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('on'); });
+  document.querySelectorAll('.tab').forEach(function(b) { b.classList.remove('on'); });
+  document.getElementById(id).classList.add('on');
+  if (btn) btn.classList.add('on');
+}
+function goNavById(id) {
+  document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('on'); });
+  document.querySelectorAll('.tab').forEach(function(b) { b.classList.remove('on'); });
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.tab').forEach(function(b) {
+    if ((b.getAttribute('onclick') || '').indexOf("'" + id + "'") !== -1) b.classList.add('on');
+  });
+}
+
+// ── Groq API ──
+async function groqCall(messages, maxTokens) {
+  var r = await fetch(GROQ, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, messages: messages })
+  });
+  if (!r.ok) {
+    var d = await r.json().catch(function() { return {}; });
+    throw new Error((d && d.error && d.error.message) || 'HTTP ' + r.status);
+  }
+  var d = await r.json();
+  if (d.error) throw new Error(d.error.message);
+  return (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || '';
+}
+
+// ── JSON parse — robust ──
+function parseJSON(raw) {
+  var s = raw.replace(/```json/gi, '').replace(/```/g, '').trim();
+  var f = s.indexOf('{'), l = s.lastIndexOf('}');
+  if (f < 0 || l < 0) throw new Error('JSONが見つかりませんでした');
+  s = s.slice(f, l + 1);
+  // Remove bad control chars (keep \t \n \r)
+  s = s.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, '');
+  // Fix unescaped newlines/tabs inside JSON strings via char walk
+  var out = '', inStr = false, esc = false;
+  for (var i = 0; i < s.length; i++) {
+    var c = s[i];
+    if (esc) { out += c; esc = false; continue; }
+    if (c === '\\' && inStr) { out += c; esc = true; continue; }
+    if (c === '"') { inStr = !inStr; out += c; continue; }
+    if (inStr) {
+      if (c === '\n') { out += '\\n'; continue; }
+      if (c === '\r') { out += '\\r'; continue; }
+      if (c === '\t') { out += '\\t'; continue; }
+    }
+    out += c;
+  }
+  // Fix trailing commas
+  out = out.replace(/,(\s*[}\]])/g, '$1');
+  try {
+    return JSON.parse(out);
+  } catch(e1) {
+    // Fallback: encode non-ASCII chars as unicode escapes
+    try {
+      var ascii = out.replace(/[^\x00-\x7F]/g, function(ch) {
+        return '\\u' + ('0000' + ch.charCodeAt(0).toString(16)).slice(-4);
+      });
+      return JSON.parse(ascii);
+    } catch(e2) {
+      throw new Error('JSON解析失敗: ' + e1.message);
+    }
+  }
+}
+
+// ── Lesson loader ──
+async function loadLesson() {
+  unlockTTS();
+  var btn = document.getElementById('gen-btn'), errEl = document.getElementById('err-box');
+  errEl.style.display = 'none'; btn.disabled = true;
+  lessonData = null; lessonHist = [];
+  var SYS = 'You are an English teacher. Output ONLY a raw JSON object. No explanation, no markdown, no text before or after the JSON.';
+  var LVL = 'The learner is TOEIC 700 level (B1-B2). Use clear natural English. Avoid rare idioms.';
+  var topic = curTopic.n;
+  try {
+    btn.innerHTML = '<span class="spin"></span>Phrases...';
+    var pRaw = await groqCall([
+      { role: 'system', content: SYS },
+      { role: 'user',   content: LVL + ' Topic: "' + topic + '". Output JSON with exactly 20 items: {"phrases":[{"en":"the English phrase","ja":"Japanese translation of the phrase","example":"Short natural example sentence using it","tag":"opener"}]} For the ja field write the Japanese translation. For tag use one of: opener, filler, closer, reaction, question. Output ONLY the JSON object, nothing else.' }
+    ], 4000);
+
+    btn.innerHTML = '<span class="spin"></span>Vocab...';
+    var vRaw = await groqCall([
+      { role: 'system', content: SYS },
+      { role: 'user',   content: LVL + ' Topic: "' + topic + '". Output JSON with exactly 15 items: {"vocab":[{"word":"the English word or phrase","meaning":"Japanese meaning of the word","use":"Short natural example sentence"}]} For the meaning field write the Japanese meaning. Output ONLY the JSON object, nothing else.' }
+    ], 3000);
+
+    btn.innerHTML = '<span class="spin"></span>Grammar...';
+    var gRaw = await groqCall([
+      { role: 'system', content: SYS },
+      { role: 'user',   content: LVL + ' Topic: "' + topic + '". Output this JSON: {"grammar":[{"rule":"Short rule name in English","bad":"Wrong or unnatural English sentence a Japanese speaker would say","good":"The correct natural English version","note":"Brief explanation why in plain English"}],"exercise":{"title":"Exercise title","instructions":"Instructions in English for a 3-minute spoken exercise","prompts":["speaking prompt 1","speaking prompt 2","speaking prompt 3","speaking prompt 4","speaking prompt 5"]},"opener":"A warm friendly opening sentence from Coach Alex to start the lesson chat"} grammar must have exactly 5 items, prompts must have exactly 5 items. Output ONLY the JSON object, nothing else.' }
+    ], 3000);
+
+    var p = parseJSON(pRaw), v = parseJSON(vRaw), g = parseJSON(gRaw);
+    lessonData = {
+      phrases:  p.phrases  || [],
+      vocab:    v.vocab    || [],
+      grammar:  g.grammar  || [],
+      exercise: g.exercise || {},
+      opener:   g.opener   || 'Hey! Ready to practice some English today?'
+    };
+    renderLesson();
+    btn.innerHTML = 'Lesson ready ✓';
+  } catch(e) {
+    btn.disabled = false; btn.textContent = 'Generate full lesson ↗';
+    errEl.textContent = 'Error: ' + e.message; errEl.style.display = 'block';
+    console.error(e);
+  }
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderLesson() {
+  var ph = '<h2 style="margin-bottom:.5rem">20 must-know phrases</h2><p style="font-size:12px;color:var(--text2);margin-bottom:.8rem">タップして例文を表示</p><div class="plist">';
+  (lessonData.phrases || []).forEach(function(p) {
+    ph += '<div class="prow" onclick="this.classList.toggle(\'open\')">'
+        + '<div class="pen">' + esc(p.en) + '</div>'
+        + '<div class="pja">' + esc(p.ja) + '</div>'
+        + '<div class="pex">"' + esc(p.example) + '"</div>'
+        + '<span class="ptag">' + esc(p.tag) + '</span>'
+        + '</div>';
+  });
+  document.getElementById('phrases-c').innerHTML = ph + '</div>';
+
+  var vc = '<h2 style="margin-bottom:.75rem">15 key words</h2><div class="vgrid">';
+  (lessonData.vocab || []).forEach(function(v) {
+    vc += '<div class="vcard"><div class="vword">' + esc(v.word) + '</div><div class="vmean">' + esc(v.meaning) + '</div><div class="vuse">' + esc(v.use) + '</div></div>';
+  });
+  document.getElementById('vocab-c').innerHTML = vc + '</div>';
+
+  var gr = '<h2 style="margin-bottom:.75rem">5 grammar rules</h2><div class="glist">';
+  (lessonData.grammar || []).forEach(function(g) {
+    gr += '<div class="gcard"><div class="grule">' + esc(g.rule) + '</div>'
+        + '<div class="gbad">✗ ' + esc(g.bad) + '</div>'
+        + '<div class="ggood">✓ ' + esc(g.good) + '</div>'
+        + '<div class="gnote">' + esc(g.note) + '</div></div>';
+  });
+  document.getElementById('grammar-c').innerHTML = gr + '</div>';
+
+  var ex = lessonData.exercise || {}; exSec = 180;
+  var prm = (ex.prompts || []).map(function(p, i) {
+    return '<div class="pitem"><span class="pnum">' + (i + 1) + '.</span>' + esc(p) + '</div>';
+  }).join('');
+  document.getElementById('exercise-c').innerHTML =
+    '<h2 style="margin-bottom:.5rem">' + esc(ex.title || 'Exercise') + '</h2>'
+    + '<p style="font-size:13px;color:var(--text2);margin-bottom:1rem;line-height:1.6">' + esc(ex.instructions || '') + '</p>'
+    + '<div class="exbox"><div class="trow"><div class="etnum" id="etnum">3:00</div>'
+    + '<div style="flex:1"><div class="tbar"><div class="tfill" id="etfill" style="width:100%"></div></div>'
+    + '<div class="tsub" id="etlbl">Ready</div></div></div>'
+    + '<div class="brow"><button class="bp" id="etbtn" onclick="togExTimer()">Start</button>'
+    + '<button onclick="rstExTimer()">Reset</button></div></div>'
+    + '<div class="exbox">' + prm + '</div>';
+
+  var lm = document.getElementById('lc-msgs');
+  lm.innerHTML = ''; lessonHist = [];
+  addBub('lc-msgs', 'ai', lessonData.opener);
+  lessonHist.push({ role: 'assistant', content: lessonData.opener });
+  document.getElementById('lc-send').disabled = false;
+  setSBar('lc-bar', 'キーボードの 🎤 で音声入力できます');
+  // NOTE: We do NOT call speak() here because we're inside async context (iOS TTS blocked).
+  // TTS will work reliably from sendLC() where unlockTTS() is called first.
+}
+
+// ── Exercise timer ──
+function togExTimer() {
+  var btn = document.getElementById('etbtn');
+  if (!exRun) {
+    exRun = true; btn.textContent = 'Pause'; document.getElementById('etlbl').textContent = 'Speaking...';
+    exInt = setInterval(function() {
+      exSec--;
+      var m = Math.floor(exSec / 60), s = exSec % 60;
+      var n = document.getElementById('etnum'); if (n) n.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+      var f = document.getElementById('etfill'); if (f) f.style.width = Math.round(exSec / 180 * 100) + '%';
+      if (exSec <= 0) {
+        clearInterval(exInt); exInt = null; exRun = false;
+        btn.textContent = 'Done!'; btn.disabled = true;
+        document.getElementById('etlbl').textContent = 'Great job!';
+      }
+    }, 1000);
+  } else {
+    exRun = false; clearInterval(exInt); exInt = null;
+    btn.textContent = 'Resume'; document.getElementById('etlbl').textContent = 'Paused';
+  }
+}
+function rstExTimer() {
+  clearInterval(exInt); exInt = null; exRun = false; exSec = 180;
+  var n = document.getElementById('etnum'); if (n) n.textContent = '3:00';
+  var f = document.getElementById('etfill'); if (f) f.style.width = '100%';
+  var b = document.getElementById('etbtn'); if (b) { b.textContent = 'Start'; b.disabled = false; }
+  var l = document.getElementById('etlbl'); if (l) l.textContent = 'Ready';
 }
 
 // ── Chat helpers ──
-function addBub(cid,role,text){
-  const c=document.getElementById(cid);
-  const d=document.createElement('div'); d.className='bub '+role; d.textContent=text;
-  c.appendChild(d); c.scrollTop=c.scrollHeight;
+function addBub(cid, role, text) {
+  var c = document.getElementById(cid);
+  var d = document.createElement('div'); d.className = 'bub ' + role; d.textContent = text;
+  c.appendChild(d); c.scrollTop = c.scrollHeight;
 }
-function showTyp(cid){
-  const c=document.getElementById(cid);
-  const d=document.createElement('div'); d.id='typ_'+cid; d.className='typing';
-  d.innerHTML='<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
-  c.appendChild(d); c.scrollTop=c.scrollHeight;
+function showTyp(cid) {
+  var c = document.getElementById(cid);
+  var d = document.createElement('div'); d.id = 'typ_' + cid; d.className = 'typing';
+  d.innerHTML = '<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+  c.appendChild(d); c.scrollTop = c.scrollHeight;
 }
-function hideTyp(cid){const t=document.getElementById('typ_'+cid);if(t)t.remove();}
-function splitNote(s,m){if(s.includes(m)){const i=s.indexOf(m);return{main:s.slice(0,i).trim(),note:s.slice(i).trim()};}return{main:s.trim(),note:null};}
-function setSBar(id,msg){const el=document.getElementById(id);if(el)el.textContent=msg;}
-function rszTA(el){if(!el)return;el.style.height='auto';el.style.height=Math.min(el.scrollHeight,100)+'px';}
+function hideTyp(cid) { var t = document.getElementById('typ_' + cid); if (t) t.remove(); }
+function splitNote(s, m) {
+  // Normalize smart apostrophes
+  s = s.replace(/[\u2018\u2019\u02bc\u2032]/g, "'");
+  if (s.includes(m)) {
+    var i = s.indexOf(m);
+    return { main: s.slice(0, i).trim(), note: s.slice(i).trim() };
+  }
+  return { main: s.trim(), note: null };
+}
+function setSBar(id, msg) { var el = document.getElementById(id); if (el) el.textContent = msg; }
+function rszTA(el) { if (!el) return; el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 100) + 'px'; }
 
 // ── Lesson chat ──
-async function sendLC(){
+async function sendLC() {
   unlockTTS();
-  if(lcBusy||!lessonData)return;
-  const inp=document.getElementById('lc-in'); const txt=inp.value.trim(); if(!txt)return;
-  lcBusy=true; document.getElementById('lc-send').disabled=true; stopSpeak();
-  inp.value=''; inp.style.height='auto';
-  addBub('lc-msgs','me',txt); lessonHist.push({role:'user',content:txt});
+  if (lcBusy || !lessonData) return;
+  var inp = document.getElementById('lc-in'); var txt = inp.value.trim(); if (!txt) return;
+  lcBusy = true; document.getElementById('lc-send').disabled = true; stopSpeak();
+  inp.value = ''; inp.style.height = 'auto';
+  addBub('lc-msgs', 'me', txt); lessonHist.push({ role: 'user', content: txt });
   showTyp('lc-msgs');
-  try{
-    const sys='You are Coach Alex, a warm English coach. RESPOND IN ENGLISH ONLY. Topic: "'+(curTopic?.n||'general')+'". Speak clearly for a TOEIC 700 learner. Reply in 2-3 sentences. Optionally add "Coach tip:" with one short practical note.';
-    const reply=await groqCall([{role:'system',content:sys},...lessonHist],400);
+  try {
+    var sys = 'You are Coach Alex, a warm English coach. RESPOND IN ENGLISH ONLY. Topic: "' + (curTopic ? curTopic.n : 'general') + '". Speak clearly for a TOEIC 700 learner. Reply in 2-3 sentences. Optionally add "Coach tip:" with one short practical note.';
+    var reply = await groqCall([{ role: 'system', content: sys }].concat(lessonHist), 400);
     hideTyp('lc-msgs');
-    const{main,note}=splitNote(reply,'Coach tip:');
-    addBub('lc-msgs','ai',main); if(note)addBub('lc-msgs','tip',note);
-    lessonHist.push({role:'assistant',content:reply});
-    speak(main,null,'lc-badge');
-  }catch(e){hideTyp('lc-msgs');addBub('lc-msgs','ai','Error: '+e.message);}
-  lcBusy=false; document.getElementById('lc-send').disabled=false;
+    var split = splitNote(reply, 'Coach tip:');
+    addBub('lc-msgs', 'ai', split.main);
+    if (split.note) addBub('lc-msgs', 'tip', split.note);
+    lessonHist.push({ role: 'assistant', content: reply });
+    speak(split.main, null, 'lc-badge');
+  } catch(e) {
+    hideTyp('lc-msgs'); addBub('lc-msgs', 'ai', 'Error: ' + e.message);
+  }
+  lcBusy = false; document.getElementById('lc-send').disabled = false;
 }
-function lcKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendLC();}}
+function lcKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendLC(); } }
 
 // ── Partner ──
-function pSys(topics){
+function partnerSystem(topics) {
   return 'You are Jordan, a friendly New Yorker (Brooklyn-raised, Manhattan worker).'
-    +' CRITICAL: RESPOND IN ENGLISH ONLY. Never use Japanese or any other language.'
-    +' Casual 10-minute spoken conversation with a Japanese English learner at TOEIC 700 level (B1-B2).'
-    +' Topics: '+topics+'.'
-    +' Rules: 1) Natural clear English, avoid rare slang. 2) End every reply with ONE follow-up question. 3) SHORT: 2-3 sentences + question. 4) Add "Jordan\'s note:" with ONE brief English tip if something was unnatural. If fine write "Jordan\'s note: That sounded great!" 5) Rotate topics naturally.';
+    + ' CRITICAL: RESPOND IN ENGLISH ONLY. Never use Japanese or any other language.'
+    + ' Casual 10-minute spoken conversation with a Japanese English learner at TOEIC 700 level (B1-B2).'
+    + ' Topics: ' + topics + '.'
+    + " Rules: 1) Natural clear English, avoid rare slang. 2) End every reply with ONE follow-up question. 3) SHORT: 2-3 sentences + question. 4) Add \"Jordan's note:\" with ONE brief English tip if something was unnatural. If fine write \"Jordan's note: That sounded great!\" 5) Rotate topics naturally.";
 }
-function startPartner(){
+function startPartner() {
   unlockTTS();
-  const topics=[...selTopics].join(', ')||'today, work, hobbies';
-  document.getElementById('p-setup').style.display='none';
-  document.getElementById('p-chat').style.display='block';
-  document.getElementById('p-sub').textContent=topics;
-  partnerHist=[]; pTurns=0; pWords=0; pTips=0; updStats();
-  pSec=600; pRun=false;
-  if(pInt){clearInterval(pInt);pInt=null;}
+  var topics = [...selTopics].join(', ') || 'today, work, hobbies';
+  document.getElementById('p-setup').style.display = 'none';
+  document.getElementById('p-chat').style.display = 'block';
+  document.getElementById('p-sub').textContent = topics;
+  partnerHist = []; pTurns = 0; pWords = 0; pTips = 0; updStats();
+  pSec = 600; pRun = false;
+  if (pInt) { clearInterval(pInt); pInt = null; }
   updPTimer();
-  document.getElementById('p-msgs').innerHTML='';
-  document.getElementById('p-send').disabled=true;
-  setSBar('p-bar','Jordan is thinking...');
+  document.getElementById('p-msgs').innerHTML = '';
+  document.getElementById('p-send').disabled = true;
+  setSBar('p-bar', 'Jordan is thinking...');
   showTyp('p-msgs');
-  groqCall([{role:'system',content:pSys(topics)},{role:'user',content:'Start the conversation with a friendly greeting.'}],250)
-    .then(reply=>{
-      hideTyp('p-msgs');
-      const{main,note}=splitNote(reply,"Jordan's note:");
-      addBub('p-msgs','ai',main);
-      if(note&&note.length>15){addBub('p-msgs','tip',note);pTips++;}
-      partnerHist.push({role:'assistant',content:reply});
-      document.getElementById('p-send').disabled=false;
-      updStats();
-      setSBar('p-bar','キーボードの 🎤 で話す → ▶ で送信');
-      speak(main,()=>startPTimer(),'p-badge');
-    })
-    .catch(e=>{
-      hideTyp('p-msgs');
-      addBub('p-msgs','sys','Error: '+e.message);
-      document.getElementById('p-send').disabled=false;
-      startPTimer();
-    });
-}
-function startPTimer(){
-  if(pRun)return; pRun=true;
-  pInt=setInterval(()=>{
-    pSec--; updPTimer();
-    if(pSec<=0){
-      clearInterval(pInt);pInt=null;pRun=false;
-      addBub('p-msgs','sys','10 minutes — great work today!');
-      document.getElementById('p-send').disabled=true;
-      stopSpeak();
-      speak("That's 10 minutes! You did awesome today.",null,null);
-    }
-  },1000);
-}
-function updPTimer(){
-  const m=Math.floor(pSec/60),s=pSec%60;
-  const el=document.getElementById('ptimer'); if(!el)return;
-  el.textContent=m+':'+(s<10?'0':'')+s;
-  el.className='ctimer'; if(pSec<=120)el.classList.add('warn'); else if(pRun)el.classList.add('go');
-  document.getElementById('progf').style.width=Math.round((1-pSec/600)*100)+'%';
-}
-function updStats(){
-  document.getElementById('pt').textContent=pTurns;
-  document.getElementById('pw').textContent=pWords;
-  document.getElementById('pp').textContent=pTips;
-}
-async function sendPartner(){
-  unlockTTS();
-  if(pBusy)return;
-  const inp=document.getElementById('p-in'); const txt=inp.value.trim(); if(!txt)return;
-  pBusy=true; document.getElementById('p-send').disabled=true; stopSpeak();
-  inp.value=''; inp.style.height='auto';
-  addBub('p-msgs','me',txt);
-  partnerHist.push({role:'user',content:txt});
-  pTurns++; pWords+=txt.split(/\s+/).filter(w=>w).length; updStats();
-  const topics=[...selTopics].join(', ')||'today, work, hobbies';
-  setSBar('p-bar','Jordan is thinking...');
-  showTyp('p-msgs');
-  try{
-    const reply=await groqCall([{role:'system',content:pSys(topics)},...partnerHist],320);
+  groqCall([
+    { role: 'system', content: partnerSystem(topics) },
+    { role: 'user',   content: 'Start the conversation with a friendly greeting.' }
+  ], 350)
+  .then(function(reply) {
     hideTyp('p-msgs');
-    const{main,note}=splitNote(reply,"Jordan's note:");
-    addBub('p-msgs','ai',main);
-    if(note&&note.length>15){addBub('p-msgs','tip',note);pTips++;}
-    partnerHist.push({role:'assistant',content:reply});
+    var split = splitNote(reply, "Jordan's note:");
+    addBub('p-msgs', 'ai', split.main);
+    if (split.note && split.note.length > 15) { addBub('p-msgs', 'tip', split.note); pTips++; }
+    partnerHist.push({ role: 'assistant', content: reply });
+    document.getElementById('p-send').disabled = false;
     updStats();
-    setSBar('p-bar','キーボードの 🎤 で話す → ▶ で送信');
-    speak(main,null,'p-badge');
-  }catch(e){hideTyp('p-msgs');addBub('p-msgs','sys','Error: '+e.message);}
-  pBusy=false; document.getElementById('p-send').disabled=false;
+    setSBar('p-bar', 'キーボードの 🎤 で話す → ▶ で送信');
+    // Attempt TTS for opener — works on desktop/Android.
+    // On iOS it may be blocked (async context). TTS reliably works from sendPartner() onwards.
+    speak(split.main, function() { startPTimer(); }, 'p-badge');
+  })
+  .catch(function(e) {
+    hideTyp('p-msgs');
+    addBub('p-msgs', 'sys', 'Error: ' + e.message);
+    document.getElementById('p-send').disabled = false;
+    startPTimer();
+  });
 }
-function endPartner(){
-  clearInterval(pInt);pInt=null;pRun=false; stopSpeak();
-  document.getElementById('p-setup').style.display='block';
-  document.getElementById('p-chat').style.display='none';
+function startPTimer() {
+  if (pRun) return; pRun = true;
+  pInt = setInterval(function() {
+    pSec--; updPTimer();
+    if (pSec <= 0) {
+      clearInterval(pInt); pInt = null; pRun = false;
+      addBub('p-msgs', 'sys', '10 minutes — great work today!');
+      document.getElementById('p-send').disabled = true;
+      stopSpeak();
+      speak("That's 10 minutes! You did awesome today.", null, null);
+    }
+  }, 1000);
 }
-function pkKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendPartner();}}
+function updPTimer() {
+  var m = Math.floor(pSec / 60), s = pSec % 60;
+  var el = document.getElementById('ptimer'); if (!el) return;
+  el.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+  el.className = 'ctimer';
+  if (pSec <= 120) el.classList.add('warn');
+  else if (pRun) el.classList.add('go');
+  document.getElementById('progf').style.width = Math.round((1 - pSec / 600) * 100) + '%';
+}
+function updStats() {
+  document.getElementById('pt').textContent = pTurns;
+  document.getElementById('pw').textContent = pWords;
+  document.getElementById('pp').textContent = pTips;
+}
+async function sendPartner() {
+  unlockTTS();
+  if (pBusy) return;
+  var inp = document.getElementById('p-in'); var txt = inp.value.trim(); if (!txt) return;
+  pBusy = true; document.getElementById('p-send').disabled = true; stopSpeak();
+  inp.value = ''; inp.style.height = 'auto';
+  addBub('p-msgs', 'me', txt);
+  partnerHist.push({ role: 'user', content: txt });
+  pTurns++; pWords += txt.split(/\s+/).filter(function(w) { return w; }).length; updStats();
+  var topics = [...selTopics].join(', ') || 'today, work, hobbies';
+  setSBar('p-bar', 'Jordan is thinking...');
+  showTyp('p-msgs');
+  try {
+    var reply = await groqCall(
+      [{ role: 'system', content: partnerSystem(topics) }].concat(partnerHist),
+      320
+    );
+    hideTyp('p-msgs');
+    var split = splitNote(reply, "Jordan's note:");
+    addBub('p-msgs', 'ai', split.main);
+    if (split.note && split.note.length > 15) { addBub('p-msgs', 'tip', split.note); pTips++; }
+    partnerHist.push({ role: 'assistant', content: reply });
+    updStats();
+    setSBar('p-bar', 'キーボードの 🎤 で話す → ▶ で送信');
+    speak(split.main, null, 'p-badge');
+  } catch(e) {
+    hideTyp('p-msgs'); addBub('p-msgs', 'sys', 'Error: ' + e.message);
+    pBusy = false; document.getElementById('p-send').disabled = false; return;
+  }
+  pBusy = false; document.getElementById('p-send').disabled = false;
+}
+function endPartner() {
+  clearInterval(pInt); pInt = null; pRun = false; stopSpeak();
+  document.getElementById('p-setup').style.display = 'block';
+  document.getElementById('p-chat').style.display = 'none';
+}
+function pkKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendPartner(); } }
 </script>
 </body>
 </html>
